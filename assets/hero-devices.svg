@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-labelledby="title">
+<title id="title">Responsive website on a laptop and smartphone</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07111e"/><stop offset="1" stop-color="#12345c"/></linearGradient>
+ <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#102641"/><stop offset="1" stop-color="#091322"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#9cb6cf"/><stop offset="1" stop-color="#415873"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#289cff" stop-opacity=".42"/><stop offset="1" stop-color="#289cff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="430" rx="14" fill="url(#bg)"/>
+<ellipse cx="365" cy="232" rx="270" ry="180" fill="url(#glow)"/>
+<g stroke="#4c9de0" stroke-opacity=".13" fill="none">
+ <path d="M0 330L640 330M0 355L640 355M0 385L640 385M60 430L270 290M180 430L315 290M320 430L360 290M470 430L405 290M620 430L450 290"/>
+</g>
+<rect x="62" y="66" width="460" height="274" rx="15" fill="#020913" stroke="#557ba2" stroke-width="3"/>
+<rect x="74" y="79" width="436" height="246" rx="5" fill="url(#screen)"/>
+<path d="M74 105h436" stroke="#2a4869"/>
+<circle cx="87" cy="92" r="3" fill="#53b7ff"/><circle cx="98" cy="92" r="3" fill="#406486"/><circle cx="109" cy="92" r="3" fill="#406486"/>
+<g fill="#5eb7ff"><rect x="94" y="121" width="57" height="5" rx="2"/><rect x="95" y="231" width="80" height="20" rx="10"/></g>
+<g fill="#e5f3ff"><rect x="94" y="143" width="170" height="12" rx="4"/><rect x="94" y="162" width="137" height="12" rx="4"/></g>
+<g fill="#7599b8"><rect x="94" y="190" width="148" height="5" rx="2"/><rect x="94" y="201" width="119" height="5" rx="2"/></g>
+<rect x="286" y="128" width="193" height="133" rx="9" fill="#12395d" stroke="#346895"/>
+<path d="M302 233l43-57 34 34 41-63 43 86z" fill="#238deb" opacity=".7"/>
+<g fill="#203b58"><rect x="94" y="273" width="112" height="33" rx="5"/><rect x="217" y="273" width="112" height="33" rx="5"/><rect x="340" y="273" width="112" height="33" rx="5"/></g>
+<path d="M42 340h500l-20 15q-7 5-19 5H83q-12 0-19-5z" fill="url(#metal)" stroke="#6989a7"/>
+<path d="M237 340h110l-6 6h-98z" fill="#344d66"/>
+<rect x="477" y="175" width="104" height="207" rx="19" fill="#020913" stroke="#6489ac" stroke-width="3"/>
+<rect x="484" y="185" width="90" height="187" rx="12" fill="url(#screen)"/>
+<rect x="510" y="188" width="38" height="5" rx="3" fill="#020913"/>
+<g fill="#5eb7ff"><rect x="492" y="206" width="35" height="4" rx="2"/><rect x="492" y="262" width="43" height="12" rx="6"/></g>
+<g fill="#e5f3ff"><rect x="492" y="221" width="67" height="6" rx="2"/><rect x="492" y="231" width="54" height="6" rx="2"/></g>
+<rect x="492" y="282" width="73" height="66" rx="5" fill="#174975"/><path d="M497 340l17-27 13 12 16-27 17 42z" fill="#238deb"/>
+</svg>

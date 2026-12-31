@@ -1,0 +1,25 @@
+.button-outline{background:transparent;border:1px solid #458bc2;color:var(--text);box-shadow:none}
+.button-outline:hover{background:#153451}
+.hero-art img[src$=".svg"]{aspect-ratio:640/430;object-fit:contain}
+.split-section{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,6vw,80px)}
+.prose{color:var(--muted);font-size:18px;max-width:700px}.prose p:first-child{margin-top:0}
+.v2-services{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-detail dl,.project-copy dl{margin:0 0 20px;color:var(--muted)}
+dl dt{font-weight:750;color:var(--text)}dl dd{margin:0 0 12px}
+.project-list{display:grid;gap:24px}.project-card{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;padding:clamp(18px,3vw,32px);border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.preview-pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:12px;align-items:start}
+.preview-pair figure{margin:0}.preview-pair img{width:100%;height:auto;border:1px solid #385473;border-radius:8px;background:#0b1829}
+.preview-pair figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.project-copy h3{font-size:28px;margin:4px 0 12px;line-height:1.2}
+.faq-list{max-width:850px;display:grid;gap:10px}.faq-list details{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:15px 18px}
+.faq-list summary{cursor:pointer;font-weight:700}.faq-list p{color:var(--muted);margin:10px 0 0}
+.v2-footer{padding:38px 0 78px}.footer-columns{display:grid;grid-template-columns:2fr 1fr 1.3fr 1.4fr;gap:22px}
+.footer-columns h2{font-size:16px;color:var(--text);margin:0 0 8px}.footer-columns a:not(.brand){display:block;margin:5px 0;color:var(--muted)}
+.footer-columns p{max-width:320px}.footer-bottom{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+.form-error{margin:0;color:#ffb6b6;font-weight:650}.optional{font-weight:400;color:var(--muted)}
+.document .notice{border-left:3px solid var(--accent);padding:8px 16px;background:var(--card)}
+@media(max-width:1050px){.v2-services{grid-template-columns:repeat(2,minmax(0,1fr))}.site-nav{gap:12px}}
+@media(max-width:860px){.split-section,.project-card{grid-template-columns:1fr}.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.v2-services,.footer-columns{grid-template-columns:1fr}.preview-pair{grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:8px}.prose{font-size:16px}.actions .button{min-height:46px}.chat-link{font-size:14px}}
+
+.about-brand{width:min(260px,100%);border:1px solid var(--line);border-radius:10px;margin-top:20px}

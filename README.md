@@ -1,25 +1,22 @@
-# Vexel Technologies
+# Vexel Technologies website
 
-A responsive static website for Vexel Technologies, with demonstration websites, pricing information and a WhatsApp enquiry form.
+A static, responsive website hosted with GitHub Pages.
 
-## Preview locally
+## Preview
 
-From this directory, run `python -m http.server 8000` and open `http://localhost:8000/`. The site uses HTML, CSS and JavaScript without a build step.
+Run `python -m http.server 8000` from this directory and open `http://localhost:8000/`.
 
-## Update the site
+## Editing
 
-- Edit `index.html` for services, prices, contact details and page descriptions.
-- Edit `assets/site.css` and `assets/site.js` for layout and enquiry behaviour.
-- Edit the pages in `demos/` and `assets/demo.css` for portfolio concepts.
-- Review `privacy.html` whenever enquiry handling or hosting changes.
-- Keep the canonical URL and `sitemap.xml` aligned with the published address.
+- `index.html` contains the main content, services, pricing, portfolio and enquiry form.
+- `assets/site.css` and `assets/v2.css` contain the styles.
+- `assets/site.js` handles navigation and prepares WhatsApp messages locally.
+- `demos/` contains the demonstration sites. Refresh the corresponding desktop and mobile preview images in `assets/` when a demo changes.
+- Review `privacy.html`, `terms.html` and `agreement.html` against actual business practices before using them with clients. Agree payment, ownership, cancellation and hosting terms in writing for each project.
+- Add a business email to the footer once one has been established. The current contact channel is WhatsApp.
 
-The form prepares a WhatsApp link in the visitor's browser. The visitor reviews and sends the message in WhatsApp. The site has no form database or live chat service.
+## Publishing and search
 
-## Publish
+Push changes to the main branch. Keep canonical URLs and `sitemap.xml` aligned with the published address. The project-level `robots.txt` is included for reference. Google reads robots rules from the host root, which is controlled separately on GitHub Pages. Verify the URL-prefix property in Google Search Console and submit the sitemap.
 
-GitHub Pages serves the `main` branch from the repository root. After pushing changes, check the Pages deployment and open the public site.
-
-## Search Console
-
-Add the published site as a URL-prefix property in Google Search Console, complete Google's ownership verification, then submit the full URL of `sitemap.xml` under Sitemaps. Use URL Inspection to request indexing of the home page. Indexing is controlled by Google and can take time.
+The form opens WhatsApp with a prepared message. Visitors choose when to send it. No enquiry database or client dashboard is included.

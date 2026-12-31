@@ -6,13 +6,11 @@ if (menuButton && navigation) {
     menuButton.setAttribute('aria-expanded', String(open));
     navigation.dataset.open = String(open);
   }
-  menuButton.addEventListener('click', function () {
-    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
-  });
-  navigation.addEventListener('click', function (event) {
+  menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+  navigation.addEventListener('click', event => {
     if (event.target.closest('a')) setMenu(false);
   });
-  document.addEventListener('keydown', function (event) {
+  document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
       setMenu(false);
       menuButton.focus();
@@ -22,41 +20,63 @@ if (menuButton && navigation) {
 const form = document.querySelector('#project-form');
 if (form) {
   const preview = document.querySelector('#message-preview');
-  const number = '27629133037';
-  const allowedServices = ['one-page', 'business', 'shop', 'booking', 'advert', 'unsure'];
-  const allowedPlans = ['once-off', 'monthly', 'unsure'];
-  const requestedService = new URLSearchParams(window.location.search).get('service');
-  if (allowedServices.includes(requestedService)) form.elements.type.value = requestedService;
-  document.querySelectorAll('[data-service], [data-plan]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      if (allowedServices.includes(link.dataset.service)) form.elements.type.value = link.dataset.service;
-      if (allowedPlans.includes(link.dataset.plan)) form.elements.plan.value = link.dataset.plan;
+  const error = document.querySelector('#form-error');
+  const fields = form.elements;
+  const serviceMap = {'one-page':'1', business:'2', shop:'4', booking:'5', advert:'8', unsure:'unsure'};
+  const requested = new URLSearchParams(window.location.search).get('service');
+  if (serviceMap[requested]) fields.type.value = serviceMap[requested];
+  document.querySelectorAll('[data-service], [data-plan]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (link.dataset.service) fields.type.value = link.dataset.service;
+      if (link.dataset.plan) fields.plan.value = link.dataset.plan;
       updatePreview();
     });
   });
-  function selectedText(field) {
-    return field.value ? field.options[field.selectedIndex].text : 'Not selected yet';
+  function selected(field) {
+    return field.options[field.selectedIndex]?.text || 'Not selected';
   }
   function messageText() {
-    const name = form.elements.name.value.trim() || 'Not added yet';
-    const business = form.elements.business.value.trim() || 'Not added yet';
-    const details = form.elements.details.value.trim() || 'Not added yet';
-    return [
+    const lines = [
       'Hi Vexel Technologies, I would like a quote.',
-      'Name: ' + name,
-      'Business: ' + business,
-      'Service: ' + selectedText(form.elements.type),
-      'Payment preference: ' + selectedText(form.elements.plan),
-      'Project details: ' + details
-    ].join('\n');
+      'Name: ' + (fields.name.value.trim() || 'Not added yet'),
+      'Business: ' + (fields.business.value.trim() || 'Not added yet'),
+      'Service: ' + selected(fields.type),
+      'Payment preference: ' + selected(fields.plan),
+      'Preferred contact: ' + fields.contact.value,
+      'Timeframe: ' + fields.timeframe.value,
+      'Project details: ' + (fields.details.value.trim() || 'Not added yet')
+    ];
+    if (fields.email.value.trim()) lines.push('Email: ' + fields.email.value.trim());
+    return lines.join('\n');
   }
-  function updatePreview() { if (preview) preview.value = messageText(); }
-  form.addEventListener('input', updatePreview);
-  form.addEventListener('change', updatePreview);
-  form.addEventListener('submit', function (event) {
+  function updatePreview() {
+    fields.email.required = fields.contact.value === 'Email';
+    if (preview) preview.value = messageText();
+  }
+  function showError(message) {
+    if (!error) return;
+    error.textContent = message;
+    error.hidden = !message;
+  }
+  form.addEventListener('input', () => { showError(''); updatePreview(); });
+  form.addEventListener('change', () => { showError(''); updatePreview(); });
+  form.addEventListener('invalid', event => {
+    const label = event.target.closest('label')?.textContent.trim().split('\n')[0] || 'this field';
+    showError('Please complete ' + label + ' with a valid value.');
+  }, true);
+  form.addEventListener('submit', event => {
     event.preventDefault();
+    updatePreview();
     if (!form.reportValidity()) return;
-    window.location.assign('https://wa.me/' + number + '?text=' + encodeURIComponent(messageText()));
+    if (!fields.name.value.trim() || !fields.business.value.trim() || !fields.details.value.trim()) {
+      showError('Please enter your name, business name and project details.');
+      return;
+    }
+    const url = 'https://wa.me/27629133037?text=' + encodeURIComponent(messageText());
+    try { window.location.assign(url); }
+    catch { showError('WhatsApp could not open. Use the direct chat link or copy the message preview.'); }
   });
   updatePreview();
 }
+const year = document.querySelector('#year');
+if (year) year.textContent = String(new Date().getFullYear());

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vexeltechnologies.github.io/vexel-technologies-website/</loc></url>
-  <url><loc>https://vexeltechnologies.github.io/vexel-technologies-website/privacy.html</loc></url>
+<url><loc>https://vexeltechnologies.github.io/vexel-technologies-website/</loc></url>
+<url><loc>https://vexeltechnologies.github.io/vexel-technologies-website/privacy.html</loc></url>
+<url><loc>https://vexeltechnologies.github.io/vexel-technologies-website/terms.html</loc></url>
+<url><loc>https://vexeltechnologies.github.io/vexel-technologies-website/agreement.html</loc></url>
 </urlset>
