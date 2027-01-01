@@ -23,3 +23,9 @@ dl dt{font-weight:750;color:var(--text)}dl dd{margin:0 0 12px}
 @media(max-width:600px){.v2-services,.footer-columns{grid-template-columns:1fr}.preview-pair{grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:8px}.prose{font-size:16px}.actions .button{min-height:46px}.chat-link{font-size:14px}}
 
 .about-brand{width:min(260px,100%);border:1px solid var(--line);border-radius:10px;margin-top:20px}
+
+.pricing-notes{margin:24px 0 40px;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pricing-notes h3{margin:0 0 10px;font-size:23px}.pricing-notes p{color:var(--muted);margin:0 0 10px;max-width:850px}.pricing-notes p:last-child{margin-bottom:0}
+.care-heading{margin-top:12px}.price-card .button{margin-top:auto}.price-card .fine-print{margin-bottom:18px}
+
+.package-link{display:inline-block;margin-top:12px;font-weight:650}
